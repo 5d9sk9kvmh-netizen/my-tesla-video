@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Tesla Video</title>
+<style>
+body {
+  background:#111;
+  color:white;
+  font-family:Arial,sans-serif;
+  padding:20px;
+  text-align:center;
+}
+h1 { font-size:28px; }
+input {
+  width:90%;
+  padding:15px;
+  font-size:16px;
+  border-radius:8px;
+  border:0;
+  margin:12px 0;
+}
+button {
+  padding:14px 25px;
+  background:#e82127;
+  color:white;
+  border:0;
+  border-radius:8px;
+  font-size:16px;
+}
+iframe {
+  width:100%;
+  aspect-ratio:16/9;
+  border:0;
+  margin-top:20px;
+}
+</style>
+</head>
+<body>
+<h1>My Tesla Video</h1>
+<p>개인용 무료 영상 플레이어</p>
+<p>주차 상태에서 테스트해 주세요.</p>
+
+<input id="url" placeholder="유튜브 주소 붙여넣기">
+<br>
+<button onclick="playVideo()">영상 재생</button>
+<div id="player"></div>
+
+<script>
+function playVideo() {
+  const url = document.getElementById("url").value;
+  let id = "";
+
+  try {
+    const u = new URL(url);
+
+    if (u.hostname.includes("youtu.be")) {
+      id = u.pathname.split("/")[1];
+    } else if (u.pathname === "/watch") {
+      id = u.searchParams.get("v");
+    } else if (/^\/(embed|shorts|live)\//.test(u.pathname)) {
+      id = u.pathname.split("/")[2];
+    }
+  } catch(e) {}
+
+  if (!/^[A-Za-z0-9_-]{11}$/.test(id || "")) {
+    alert("올바른 유튜브 주소를 입력해 주세요.");
+    return;
+  }
+
+  document.getElementById("player").innerHTML =
+    '<iframe src="https://www.youtube-nocookie.com/embed/' +
+    id +
+    '" allowfullscreen></iframe>';
+}
+</script>
+</body>
+</html>
